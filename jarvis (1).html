@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<button onclick="go()" style="font-size:24px">🎤 बोलो</button>
+<p id="out"></p>
+<script>
+function go(){
+  const S = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!S) { out.textContent = "Is browser mein mic support nahi hai. Chrome try karein."; return; }
+  const r = new S();
+  r.lang = "en-IN";
+  r.onerror = e => out.textContent = "Error: " + e.error;
+  r.onresult = e => {
+    const c = e.results[0][0].transcript.toLowerCase();
+    let a = "Samajh nahi aaya";
+    if (c.includes("time")) a = new Date().toLocaleTimeString();
+    if (c.includes("youtube")) { a = "YouTube khol raha hoon"; location.href = "https://youtube.com"; }
+    out.textContent = c + " → " + a;
+    speechSynthesis.speak(new SpeechSynthesisUtterance(a));
+  };
+  r.start();
+}
+</script>
